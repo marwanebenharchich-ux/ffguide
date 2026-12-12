@@ -26,10 +26,14 @@ jobs:
           cd app_build
           flutter pub add image_picker http shared_preferences
           sed -i 's|<title>.*</title>|<title>Free Fire Guide</title>|' web/index.html
-          flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/app/"
+          cd ..
+          mkdir -p out/app
+          cp -r app_build/build/web/. out/app/
+          cp -r site/. out/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: app_build/build/web
+          path: out
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -39,4 +43,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-        
